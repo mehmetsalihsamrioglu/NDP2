@@ -2,50 +2,37 @@
 {
     static void Main()
     {
-        DiziListe liste = new();
+        Kuyruk kuyruk = new();
 
-        liste.SonaEkle(30);
-        liste.SonaEkle(10);
-        liste.SonaEkle(40);
-        liste.ArayaEkle(1, 20);
+        kuyruk.KuyrugaGir(10);
+        kuyruk.KuyrugaGir(20);
+        kuyruk.KuyrugaGir(30);
 
-        Console.WriteLine("Eleman sayisi: " +
-            liste.ElemanSayisi);
+        Console.WriteLine("Eleman sayisi: " + kuyruk.ElemanSayisi);
 
-        Console.WriteLine("Liste:");
+        Console.WriteLine("Bastaki eleman: " +kuyruk.Bak());  
 
-        foreach (object eleman in liste)
+        kuyruk.KuyruktanCik();
+
+        Console.WriteLine("Kuyruktaki elemanlar:");
+
+        foreach (object? eleman in kuyruk)
         {
             Console.WriteLine(eleman);
         }
 
-        Console.WriteLine("10 var mi: " + liste.VarMi(10));
+        Console.WriteLine("Diziye:");
 
-        Console.WriteLine("40'in indeksi: " + liste.Bul(40));
+        object?[] dizi = kuyruk.Diziye();
 
-        liste.Sil((object)10);
-
-        liste.Sirala();
-
-        Console.WriteLine("Siralanmis liste:");
-
-        foreach (object eleman in liste)
+        foreach (object? eleman in dizi)
         {
             Console.WriteLine(eleman);
         }
 
-        liste.TersCevir();
-
-        Console.WriteLine("Ters liste:");
-
-        foreach (object eleman in liste)
-        {
-            Console.WriteLine(eleman);
-        }
-
-        liste.Temizle();
+        kuyruk.Temizle();
 
         Console.WriteLine("Son eleman sayisi: " +
-            liste.ElemanSayisi);
+            kuyruk.ElemanSayisi);
     }
 }
